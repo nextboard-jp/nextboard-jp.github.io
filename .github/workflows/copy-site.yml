@@ -18,19 +18,20 @@ jobs:
             security.html
             terms.html
             tokushoho.html
-            google6853b6d5b8eeb1e5.html
+            google685d19fa28efcddf.html
             robots.txt
             sitemap.xml
             nextboard-brochure.pdf
-            images/favicon.png
-            images/logo.svg
-            images/og-image.png
-            images/screenshot-board.png
-            images/screenshot-timetable.png
+            images/grid-systems-icon-192.png
+            images/nextboard-icon.png
+            images/screen-calendar.jpg
+            images/screen-club.jpg
+            images/screen-notice.jpg
             .well-known/security.txt
           )
           for f in "${files[@]}"; do
             mkdir -p "$(dirname "$f")"
+            echo "$f"
             curl -fsSL "$base/$f" -o "$f"
           done
           sed -i 's#https://yuno373\.github\.io/bukatsu-kokuban#https://nextboard-jp.github.io#g; s#https://yuno373\.github\.io#https://nextboard-jp.github.io#g' index.html privacy.html security.html terms.html tokushoho.html robots.txt sitemap.xml .well-known/security.txt
